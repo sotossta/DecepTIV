@@ -186,6 +186,9 @@ Each detector has a YAML config in `classification/configs/`:
 | `demamba.yaml` | DeMamba | CLIP + Mamba | Video clip |
 | `unite.yaml` | UNITE | CLIP + Video Transformer | Video clip |
 | `saga.yaml` | SAGA | SigLIP-So400m (frozen) + Video Transformer | Video clip |
+| `stall.yaml` | STALL | DINOv3 ViT-L/16 (frozen), training-free | Video clip |
+
+STALL is training-free and uses the [official code](https://github.com/OmerBenHayun/STALL) (copied into `classification/stall_util/`, CC BY-NC 4.0). Instead of `train.py`, run `calibrate_stall.py` to fit it on the DecepTIV Real train videos; this saves `ckpts/STALL/all/<category>/stall_params.npz`, which `test.py` loads with `--ckpt_weights stall_params.npz`. Only AUC-ROC, AP and EER are reported for STALL. It needs a clone of [dinov3](https://github.com/facebookresearch/dinov3) at `classification/pretrained/dinov3` and the `dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth` weights ([download form](https://ai.meta.com/resources/models-and-libraries/dinov3-downloads/)) in `classification/pretrained/dinov3/weights/`.
 
 Video-clip detectors (TallSwin, FTCN, DeMamba, UNITE, SAGA) sample `clip_size` consecutive frames per clip (default 8).
 

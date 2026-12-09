@@ -43,15 +43,30 @@ def get_predictions(args,model,loader):
     video_labels = np.array(list(video_true_labels.values()))
     return video_preds, video_labels
 
-def calculate_metrics(true_labels,predictions,dataset,category):
+def calculate_metrics(true_labels,predictions,dataset,category,threshold_free=False):
 
-    pred_labels = (predictions > 0.5).astype(int)
     auc_roc = roc_auc_score(true_labels, predictions) # auc-roc
     ap = average_precision_score(true_labels, predictions)# average precision
+    eer = EER(true_labels, predictions)
+    if threshold_free:
+        # Scores are not calibrated to a 0.5 threshold (e.g. STALL), so the threshold metrics are left empty
+        print(f"{dataset} - AUC-ROC: {auc_roc:.3f}, EER: {eer:.3f}, AP {ap:.3f}")
+        return {
+            "Dataset": dataset,
+            "Test Category": category,
+            "AUC-ROC": auc_roc,
+            "Fake Accuracy": None,
+            "Real Accuracy": None,
+            "Accuracy": None,
+            "F1 Score": None,
+            "EER": eer,
+            "AP": ap,
+            "Precision": None
+        }
+    pred_labels = (predictions > 0.5).astype(int)
     acc = accuracy_score(true_labels, pred_labels) # accuracy
     f1 = f1_score(true_labels, pred_labels) # f1 score
     precision = precision_score(true_labels, pred_labels) # precision
-    eer = EER(true_labels, predictions)
     # Compute class-wise accuracy
     fake_mask = (true_labels == 1)
     real_mask = (true_labels == 0)
@@ -147,7 +162,8 @@ def main(args):
         predictions_fake,true_labels_fake = get_predictions(args, model, test_loader_fake)
         result = calculate_metrics(np.concatenate([true_labels_real,true_labels_fake]),
                                     np.concatenate([predictions_real,predictions_fake]),
-                                    dataset,args.category)
+                                    dataset,args.category,
+                                    threshold_free = config['model'].get('threshold_free', False))
         df_predictions = pd.DataFrame({
         "True Label": np.concatenate([true_labels_real, true_labels_fake]),
         "Predicted Probability": np.concatenate([predictions_real, predictions_fake])
