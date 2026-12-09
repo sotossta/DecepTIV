@@ -5,6 +5,9 @@ import torch
 from utils import get_dirs
 from torchvision import transforms
 
+# Parallel frame loading only, the sampled clips and their order are unchanged
+NUM_WORKERS = 8
+
 def get_dataloaders(base_dir, dataset, category, frames_sampled, config, balanced):
     
     #------------------------Define transformations -------------------
@@ -85,10 +88,14 @@ def get_dataloaders(base_dir, dataset, category, frames_sampled, config, balance
     val_dataset = ConcatDataset([val_dataset_real,val_dataset_fake])   
     train_loader = torch.utils.data.DataLoader(train_dataset,
                                                shuffle = True,
-                                               batch_size= config['train_batchsize']
+                                               batch_size= config['train_batchsize'],
+                                               num_workers = NUM_WORKERS,
+                                               pin_memory = True
                                                )
     val_loader = torch.utils.data.DataLoader(val_dataset,
-                                             batch_size=config['val_batchsize']
+                                             batch_size=config['val_batchsize'],
+                                             num_workers = NUM_WORKERS,
+                                             pin_memory = True
                                              )
     
     print("DATA STATISTICS")
@@ -131,5 +138,6 @@ def get_dataloaders_testing(base_dir, dataset, category, frames_sampled, perturb
                                 perturbation_fn = perturbation_fn,
                                 perturbation_param = perturbation_param              
                                 )
-    test_loader = torch.utils.data.DataLoader(test_dataset,batch_size= config['test_batchsize'])
+    test_loader = torch.utils.data.DataLoader(test_dataset,batch_size= config['test_batchsize'],
+                                              num_workers = NUM_WORKERS, pin_memory = True)
     return test_loader
