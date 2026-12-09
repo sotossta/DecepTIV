@@ -97,7 +97,8 @@ class Trainer(object):
                 'fc': self.model.fc.state_dict(),
                 'epoch': epoch
                 }
-            elif self.config['model']['name'] == "UNITE":
+            elif self.config['model']['name'] in ["UNITE", "SAGA"]:
+                # Frozen backbone is not saved
                 state_to_save = {
                 'video_transformer': self.model.vid_transformer.state_dict(),
                 'fc': self.model.fc.state_dict(),

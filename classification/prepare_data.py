@@ -29,7 +29,7 @@ def get_dataloaders(base_dir, dataset, category, frames_sampled, config, balance
             frames_sampled_fake = frames_sampled_real//3
         else:
             frames_sampled_fake = max(1, frames_sampled_real//12)
-    if config['model']['name'] in ["TallSwin", "FTCN", "DeMamba", "UNITE"]:
+    if config['model']['name'] in ["TallSwin", "FTCN", "DeMamba", "UNITE", "SAGA"]:
 
         train_dataset_real = VideoDataset(root_dir = base_dir,
                                detector_name=config['model']['name'],
@@ -108,7 +108,7 @@ def get_dataloaders_testing(base_dir, dataset, category, frames_sampled, perturb
     ])
 
     split_file_test = get_dirs(dir = base_dir, dataset = dataset, category = category, split_type = "test", perturbed=perturbed, cross_dataset = cross_dataset)
-    if config['model']['name'] in ["TallSwin", "FTCN", "DeMamba", "UNITE"]:
+    if config['model']['name'] in ["TallSwin", "FTCN", "DeMamba", "UNITE", "SAGA"]:
 
         test_dataset = VideoDataset(root_dir = base_dir,
                                detector_name=config['model']['name'],
