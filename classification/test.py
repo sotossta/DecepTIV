@@ -10,7 +10,7 @@ from tqdm import tqdm
 import numpy as np
 from prepare_data import get_dataloaders_testing
 from utils import (load_model_from_config, init_seed, load_checkpoint, EER,
-                     get_pert_function, get_pert_parameter, save_results)
+                     get_pert_function, get_pert_parameter, save_results, get_model_name)
 import pandas as pd
 
 def get_predictions(args,model,loader):
@@ -77,6 +77,13 @@ def main(args):
     with open(args.detector_config, 'r') as f:
         config = yaml.safe_load(f)
     config = config.copy()
+    # Optional Clip_VPT overrides
+    if args.vpt_type is not None:
+        config['model']['type'] = args.vpt_type
+    if args.num_layers is not None:
+        config['backbone']['num_layers'] = args.num_layers
+    if args.prompt_length is not None:
+        config['backbone']['prompt_length'] = args.prompt_length
     config['ckpt_test'] = args.ckpt_weights
     # init seed
     init_seed(config)
@@ -121,10 +128,7 @@ def main(args):
                                                 cross_dataset = args.cross_dataset)
     predictions_real,true_labels_real = get_predictions(args, model, test_loader_real)
 
-    if config['model']['name'] =="Clip_VPT":
-        model_name = config['model']['name']+ "_" + config['model']['type'] + str(config['backbone']['prompt_length'])
-    else:
-        model_name = config['model']['name']
+    model_name = get_model_name(config)
 
     if args.perturbed == 0:
         save_dir = os.path.join(args.base_dir, "classification", "results", model_name, "normal")
@@ -175,6 +179,9 @@ if __name__ == '__main__':
     p.add_argument('--perturbation_type', type=str,default = "None",help='Type of the perturbation to apply on the go during testing')
     p.add_argument('--perturbation_level', type=int,choices = [0,1,2,3,4,5],help='Level of the perturbation to apply on the go during testing')
     p.add_argument('--cross_dataset', type=str, choices = ["GenVideo","Vahdati", "GenVidBench", "None"], default ="None" ,help='Test trained detector on GenVideo dataset')
+    p.add_argument('--vpt_type', type=str, choices=["shallow", "deep"], default=None, help='Clip_VPT only: override model.type from the config')
+    p.add_argument('--num_layers', type=int, default=None, help='Clip_VPT only: override backbone.num_layers from the config')
+    p.add_argument('--prompt_length', type=int, default=None, help='Clip_VPT only: override backbone.prompt_length from the config')
     args = p.parse_args()
     print(args)
     main(args)

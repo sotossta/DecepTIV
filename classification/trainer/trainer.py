@@ -5,6 +5,7 @@ import numpy as np
 import os
 import re
 import torch
+from utils import get_model_name
 
 class Trainer(object):
     def __init__(
@@ -64,12 +65,7 @@ class Trainer(object):
 
         print(f'Validation AUC {val_auc:.4f}', flush=True)
 
-        if self.config['model']['name'] == "Clip_VPT":
-            save_dir = os.path.join(self.config['save_dir'], 
-                                self.config['model']['name'] + "_" + self.config["model"]["type"] + str(self.config["backbone"]["prompt_length"]),
-                                 self.dataset, self.category)
-        else:   
-            save_dir = os.path.join(self.config['save_dir'], self.config['model']['name'], self.dataset,self.category)
+        save_dir = os.path.join(self.config['save_dir'], get_model_name(self.config), self.dataset, self.category)
         os.makedirs(save_dir, exist_ok=True)  # Ensure directory exists
 
         # Regular expression to extract AUC score from filename
@@ -93,9 +89,10 @@ class Trainer(object):
                 state_to_save = {
                 'prompts': self.model.prompts,
                 'fc': self.model.fc.state_dict(),
+                'num_layers': self.model.L,
                 'epoch': epoch
                 }
-            elif self.config['model']['name'] == "Universal_FD":
+            elif self.config['model']['name'] == "Universal_FD" and self.model.freeze_backbone:
                 state_to_save = {
                 'fc': self.model.fc.state_dict(),
                 'epoch': epoch

@@ -6,6 +6,7 @@ backbone:
   num_classes: 2
   clip_size: 1
   pretrained: ./pretrained/ViT-B-16.pt
+  freeze: true   # true: linear probe only, false: fine-tune the whole CLIP backbone
 
 # mean and std for normalization
 mean: [0.48145466, 0.4578275, 0.40821073]

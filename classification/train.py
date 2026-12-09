@@ -10,6 +10,11 @@ def main(args):
     # parse options and load config
     with open(args.detector_config, 'r') as f:
         config = yaml.safe_load(f)
+    # Optional Clip_VPT overrides
+    if args.vpt_type is not None:
+        config['model']['type'] = args.vpt_type
+    if args.num_layers is not None:
+        config['backbone']['num_layers'] = args.num_layers
     # init seed
     init_seed(config)
     # prepare the model (detector)
@@ -49,6 +54,8 @@ if __name__ == '__main__':
     p.add_argument('--detector_config', type=str,
                     default='/sotossta/DecepTIV/classification/configs/detectors/efficientnetb4.yaml',
                     help='path to detector YAML file')
+    p.add_argument('--vpt_type', type=str, choices=["shallow", "deep"], default=None, help='Clip_VPT only: override model.type from the config')
+    p.add_argument('--num_layers', type=int, default=None, help='Clip_VPT only: override backbone.num_layers from the config')
     args = p.parse_args()
     print(args)
     main(args)
