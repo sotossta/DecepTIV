@@ -1,6 +1,6 @@
 # DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos
 
-Official code of: *DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos*
+Official code of: *DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos*, accepted to *IEEE Transactions on Information Forensics and Security* (TIFS).
 
 ## Table of Contents
 
@@ -10,6 +10,7 @@ Official code of: *DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V
 4. [Training Detectors](#training-detectors)
 5. [Testing Detectors](#testing-detectors)
 6. [Generating Fake Videos](#generating-fake-videos)
+7. [License](#license)
 
 ---
 
@@ -372,3 +373,9 @@ generate_fake_videos/keys/API_KEY_GEN3       ← RunwayML Gen3
 generate_fake_videos/keys/API_KEY_LUMA       ← Luma Dream Machine
 generate_fake_videos/keys/API_KEY_OPENAI     ← OpenAI (for prompt enhancement only)
 ```
+
+---
+
+## License
+
+This code is released under the [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) licence (CC BY-NC 4.0); see [LICENSE](LICENSE). It may be used, shared and adapted for non-commercial purposes with appropriate credit.

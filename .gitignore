@@ -1,0 +1,31 @@
+# Datasets (videos and extracted frames)
+Dataset/
+GenVideo/
+GenVidBench/
+Vahdati/
+
+# Python environment and caches
+env/
+env_stall/
+__pycache__/
+*.pyc
+
+# Model weights, keeping the placeholder notes
+classification/ckpts/*
+!classification/ckpts/data.md
+classification/pretrained/*
+!classification/pretrained/data.md
+*.pt
+*.pth
+*.tar
+
+# Test outputs
+classification/results/
+
+# SLURM scripts and logs
+scripts/
+*.out
+*.err
+
+# API keys for the video generators
+generate_fake_videos/keys/API_KEY_*
