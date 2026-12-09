@@ -303,6 +303,8 @@ python test.py \
 | `--dataset` | required | Generator name or `all` |
 | `--category` | `Firefighter` | `Firefighter`, `Soldier`, `Weather`, or `all` |
 | `--perturbed` | `0` | `1` to test on pre-extracted perturbed frames |
+| `--perturbation_type` | `None` | Perturbation applied to each frame during testing: `GB`, `GN`, `CC`, `CB`, `CS`, `JPEG`, `RV`, `CR`, `BW`, `TD`, `LD`, `SD`. The video-level `VC`, `DF` and `FRC` are only available through `--perturbed 1` |
+| `--perturbation_level` | — | Strength of `--perturbation_type`, from `1` (mildest) to `5` (strongest) |
 | `--frames_sampled` | `1` | Frames sampled per video during inference |
 | `--detector_config` | — | Path to detector YAML config |
 | `--ckpt_dir` | required | Relative checkpoint directory, e.g. `all/Firefighter` |
