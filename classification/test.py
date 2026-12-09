@@ -121,7 +121,7 @@ def main(args):
 
     elif args.cross_dataset=="Vahdati":
         dataset_name = "Vahdati"
-        all_datasets = ["CogVideo", "Luma", "Pika","SVD", "VideoCrafter","VideoCrafter_v2"]
+        all_datasets = ["CogVideo", "Luma", "Pika","SVD", "VC","VC2"]
 
     elif args.cross_dataset=="GenVidBench":
         dataset_name = "GenVidBench"

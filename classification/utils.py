@@ -19,26 +19,19 @@ def get_dirs(dir, dataset, category, split_type, perturbed = 0, cross_dataset = 
     img_folder="images"
     data_split_all = []
     #Cross-dataset
-    if cross_dataset =="GenVideo":
+    if cross_dataset in ("Vahdati", "GenVidBench", "GenVideo"):
+        # Use the fixed split in <dataset>/splits/ if present, otherwise sample at random
+        split_dir = os.path.join(dir, dataset, "splits", split_type + ".txt")
+        if os.path.exists(split_dir):
+            # One name per line: names may contain spaces, so np.loadtxt cannot be used
+            with open(split_dir) as f:
+                folders = [line.rstrip("\n") for line in f if line.strip()]
+            return [f"{dataset}/images/{element}" for element in folders]
         folders = os.listdir(os.path.join(dir,dataset,"images"))
         folders = [f"{dataset}/images/{element}" for element in folders]
-        # Sample 700 only if there are more than 700
-        if len(folders) > 700:
-            folders = random.sample(folders, 700)
-        return folders
-    elif cross_dataset =="Vahdati":
-        folders = os.listdir(os.path.join(dir,dataset,"images"))
-        folders = [f"{dataset}/images/{element}" for element in folders]
-        # Sample 400 only if there are more than 400
-        if len(folders) > 400:
-            folders = random.sample(folders, 400)
-        return folders
-    elif cross_dataset =="GenVidBench":
-        folders = os.listdir(os.path.join(dir,dataset,"images"))
-        folders = [f"{dataset}/images/{element}" for element in folders]
-        # Sample 700 only if there are more than 700
-        if len(folders) > 700:
-            folders = random.sample(folders, 700)
+        n_sample = 400 if cross_dataset == "Vahdati" else 700
+        if len(folders) > n_sample:
+            folders = random.sample(folders, n_sample)
         return folders
     #DecepTIV
     else:
