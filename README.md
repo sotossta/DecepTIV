@@ -1,6 +1,13 @@
-# DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos
+<p align="center"><img src="assets/banner.jpg" alt="DecepTIV: frames from the real and generated videos in the benchmark" width="100%"></p>
+
+# [TIFS] DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos
 
 Official code of: *DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V and I2V Synthetic Videos*, accepted to *IEEE Transactions on Information Forensics and Security* (TIFS).
+
+## News
+
+- **[December 2026]** DecepTIV is accepted to *IEEE Transactions on Information Forensics and Security* (TIFS).
+- **[October 2026]** Two new detectors added to the benchmark: SAGA and STALL (both CVPR 2026).
 
 ## Table of Contents
 
@@ -33,7 +40,7 @@ The `./Dataset/` folder contains subfolders for each generator and one for real 
 | CogVideo_I2V | I2V | test only |
 | Wan2.1 | T2V | test only |
 | Luma | I2V | test only |
-| Gen3 | T2V | test only |
+| Gen3 | I2V | test only |
 | Veo3-T2V | T2V | test only |
 | Veo3-I2V | I2V | test only |
 | Sora2-T2V | T2V | test only |
@@ -315,7 +322,7 @@ Five generators are directly supported via `generate_fake_videos/inference.py`, 
 | `CogVideo.yaml` | CogVideo | T2V | Diffusers |
 | `SVD.yaml` | Stable Video Diffusion | I2V | Diffusers |
 | `Wan.yaml` | Wan2.1 | T2V + I2V | Diffusers |
-| `Gen3.yaml` | Gen3 (RunwayML) | T2V | API |
+| `Gen3.yaml` | Gen3 (RunwayML) | I2V | API |
 | `Luma.yaml` | Luma Dream Machine | I2V | API |
 
 For the remaining generators, refer to their official repositories and webpages:
