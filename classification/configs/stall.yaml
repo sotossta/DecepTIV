@@ -1,0 +1,28 @@
+model:
+  name: STALL
+  spat_agg: max # official aggregation over frames, spatial branch
+  temp_agg: min # official aggregation over frame pairs, temporal branch
+  threshold_free: true # report only AUC-ROC, AP and EER
+
+backbone:
+  name: DINOv3
+  clip_size: 8
+  dino_repo: ./pretrained/dinov3 # clone of https://github.com/facebookresearch/dinov3
+  dino_weights: ./pretrained/dinov3/weights/dinov3_vitl16_pretrain_lvd1689m-8aa4cbdd.pth
+
+# mean and std for normalization (ImageNet, same as the official create_dinov3_transform)
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+
+calib_batchsize: 16   # calibration batch size
+test_batchsize: 16   # test batch size
+
+resolution: 224   # resolution of input image to network
+
+manualSeed: 1024   # manual seed for random number generation
+
+#ckpt testing
+ckpt_test: stall_params.npz
+
+# cuda
+cuda: true   # whether to use CUDA acceleration

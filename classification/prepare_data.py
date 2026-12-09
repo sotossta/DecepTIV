@@ -106,9 +106,13 @@ def get_dataloaders_testing(base_dir, dataset, category, frames_sampled, perturb
         transforms.ToTensor(),
         transforms.Normalize(mean=config['mean'], std= config['std'])
     ])
+    if config['model']['name'] == "STALL":
+        # Official STALL transform (ToTensor before Resize)
+        from detectors.stall_detector import create_dinov3_transform
+        TRANSFORM_IMG = create_dinov3_transform(config['resolution'])
 
     split_file_test = get_dirs(dir = base_dir, dataset = dataset, category = category, split_type = "test", perturbed=perturbed, cross_dataset = cross_dataset)
-    if config['model']['name'] in ["TallSwin", "FTCN", "DeMamba", "UNITE", "SAGA"]:
+    if config['model']['name'] in ["TallSwin", "FTCN", "DeMamba", "UNITE", "SAGA", "STALL"]:
 
         test_dataset = VideoDataset(root_dir = base_dir,
                                detector_name=config['model']['name'],

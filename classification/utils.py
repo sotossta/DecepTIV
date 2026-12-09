@@ -199,6 +199,10 @@ def load_checkpoint(config, model, base_dir, ckpt_dir):
         model_name, ckpt_dir,
         config['ckpt_test']
     )
+    if model_name == "STALL":
+        # Training-free: the checkpoint is the official calibration .npz
+        model.set_params(dict(np.load(ckpt_path)))
+        return model
     ckpt = torch.load(ckpt_path, map_location="cpu")
     if config['model']['name'] =="Clip_VPT":
 
