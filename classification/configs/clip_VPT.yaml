@@ -1,10 +1,11 @@
 model:
   name: Clip_VPT
-  type: shallow
+  type: deep
 
 backbone:
   name: Clip
   prompt_length: 5
+  num_layers: null   # null = all 12 blocks of ViT-B/16, otherwise keep only the first N blocks
   num_classes: 2
   clip_size: 1
   pretrained: ./pretrained/ViT-B-16.pt

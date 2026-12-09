@@ -25,6 +25,13 @@ class Clip_VPT_Detector(nn.Module):
         self.loss_func = self.build_loss(config)
         self.config = config
         self.visual = self.backbone.clip_model.visual  # extract CLIP visual encode
+        # Optionally keep only the first num_layers pretrained transformer blocks
+        num_layers = config["backbone"].get("num_layers")
+        if num_layers is not None:
+            total_layers = len(self.visual.transformer.resblocks)
+            if not 1 <= num_layers <= total_layers:
+                raise ValueError(f"num_layers must be in [1, {total_layers}], got {num_layers}")
+            self.visual.transformer.resblocks = self.visual.transformer.resblocks[:num_layers]
         self.m = config["backbone"]["prompt_length"]
         self.d = self.visual.conv1.out_channels
         self.L = len(self.visual.transformer.resblocks) 

@@ -176,11 +176,24 @@ def init_seed(config):
         torch.manual_seed(config['manualSeed'])
         torch.cuda.manual_seed_all(config['manualSeed'])
 
-def load_checkpoint(config, model, base_dir, ckpt_dir):
-
+def get_model_name(config):
+    """
+    Name used for the ckpts/ and results/ folders. For Clip_VPT it encodes the VPT type,
+    prompt length and, when not using all 12 layers, the number of transformer layers.
+    """
     model_name = config['model']['name']
     if model_name == "Clip_VPT":
-        model_name = model_name  +"_" + config["model"]["type"] + str(config["backbone"]["prompt_length"])
+        model_name = model_name + "_" + config["model"]["type"] + str(config["backbone"]["prompt_length"])
+        num_layers = config["backbone"].get("num_layers")
+        if num_layers is not None and num_layers != 12:
+            model_name += f"_L{num_layers}"
+    elif model_name == "Universal_FD" and not config["backbone"].get("freeze", True):
+        model_name += "_full"
+    return model_name
+
+def load_checkpoint(config, model, base_dir, ckpt_dir):
+
+    model_name = get_model_name(config)
     ckpt_path = os.path.join(
         base_dir, "classification/ckpts/",
         model_name, ckpt_dir,
@@ -190,12 +203,18 @@ def load_checkpoint(config, model, base_dir, ckpt_dir):
     if config['model']['name'] =="Clip_VPT":
 
         state_dict = ckpt["model"]
+        # Check the checkpoint was trained with the same number of transformer layers
+        ckpt_layers = state_dict.get('num_layers')
+        if ckpt_layers is None and model.vpt_type == "deep":
+            ckpt_layers = state_dict['prompts'].shape[0]
+        if ckpt_layers is not None and ckpt_layers != model.L:
+            raise ValueError(f"Checkpoint was trained with {ckpt_layers} layers but model has {model.L}")
         # Load prompts
         if hasattr(model, "prompts"):
             model.prompts = torch.nn.Parameter(state_dict['prompts'])
         # Load linear layer
         model.fc.load_state_dict(state_dict['fc'], strict=True)
-    elif model_name == "Universal_FD":
+    elif model_name == "Universal_FD" and model.freeze_backbone:
      
         state_dict = ckpt["model"]
         model.fc.load_state_dict(state_dict['fc'], strict=True)

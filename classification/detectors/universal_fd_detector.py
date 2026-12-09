@@ -22,9 +22,11 @@ class Universal_FD_Detector(nn.Module):
         self.backbone = self.build_backbone(config)
         self.loss_func = self.build_loss(config)
         self.num_classes = config["backbone"]["num_classes"]
-        # Freeze backbone weights
-        for param in self.backbone.parameters():
-            param.requires_grad = False 
+        # Freeze backbone weights (linear probe) unless backbone.freeze is false (full fine-tuning)
+        self.freeze_backbone = config["backbone"].get("freeze", True)
+        if self.freeze_backbone:
+            for param in self.backbone.parameters():
+                param.requires_grad = False
         self.fc = nn.Linear(channel_size, self.num_classes)
 
     def build_loss(self, config):
