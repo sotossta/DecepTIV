@@ -135,6 +135,7 @@ After extraction, an `images/` folder (or `images_pert/` for perturbed) is creat
 
 - [Xception](https://github.com/Debanik/FaceForensics/blob/master/classification/xception-b5690688.pth) → `classification/pretrained/xception-b5690688.pth` (required for F3Net, Xception, SPSL)
 - [ViT-B/16](https://openaipublic.azureedge.net/clip/models/5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f/ViT-B-16.pt) → `classification/pretrained/ViT-B-16.pt` (required for CLIP-based detectors)
+- SigLIP-So400m/14 (required for SAGA) needs no manual download: `timm` fetches it from the HuggingFace Hub on first use and caches it in `~/.cache/huggingface/hub`
 
 **Trained detector checkpoints** can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1Zu80bu4cQdLtKs1znEnMcd9VuoauaNmN?usp=sharing) and must be placed in `classification/ckpts/`. Each detector folder contains subfolders organised as `<trained_dataset>/<trained_category>/`, for example:
 
@@ -184,8 +185,9 @@ Each detector has a YAML config in `classification/configs/`:
 | `ftcn.yaml` | FTCN | CLIP + Temporal Transformer | Video clip |
 | `demamba.yaml` | DeMamba | CLIP + Mamba | Video clip |
 | `unite.yaml` | UNITE | CLIP + Video Transformer | Video clip |
+| `saga.yaml` | SAGA | SigLIP-So400m (frozen) + Video Transformer | Video clip |
 
-Video-clip detectors (TallSwin, FTCN, DeMamba, UNITE) sample `clip_size` consecutive frames per clip (default 8).
+Video-clip detectors (TallSwin, FTCN, DeMamba, UNITE, SAGA) sample `clip_size` consecutive frames per clip (default 8).
 
 ### Running training
 

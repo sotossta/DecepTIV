@@ -218,7 +218,7 @@ def load_checkpoint(config, model, base_dir, ckpt_dir):
      
         state_dict = ckpt["model"]
         model.fc.load_state_dict(state_dict['fc'], strict=True)
-    elif model_name == "UNITE":
+    elif model_name in ["UNITE", "SAGA"]:
      
         state_dict = ckpt["model"]
         # Load video transformer weights
