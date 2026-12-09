@@ -199,5 +199,10 @@ if __name__ == '__main__':
     p.add_argument('--num_layers', type=int, default=None, help='Clip_VPT only: override backbone.num_layers from the config')
     p.add_argument('--prompt_length', type=int, default=None, help='Clip_VPT only: override backbone.prompt_length from the config')
     args = p.parse_args()
+    # VC, DF and FRC act on whole videos and cannot be applied frame by frame
+    if args.perturbation_type in {"VC", "DF", "FRC"}:
+        p.error(f"--perturbation_type {args.perturbation_type} works on whole videos and "
+                "cannot be applied frame by frame. Test on the pre-computed perturbed "
+                "videos instead with --perturbed 1.")
     print(args)
     main(args)
