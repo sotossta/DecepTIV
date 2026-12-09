@@ -86,11 +86,11 @@ def main(args):
     # Define perturbation 
     perturbation_fn = None
     perturbation_param = None
-    """
+    
     if args.perturbation_type!="None" and args.perturbation_level>0:
         perturbation_param = get_pert_parameter(args.perturbation_type, args.perturbation_level)
         perturbation_fn = get_pert_function(args.perturbation_type,perturbation_param)
-    """
+    
 
     if args.cross_dataset=="GenVideo":
         #Test on genvideo dataset

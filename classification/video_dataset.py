@@ -71,8 +71,7 @@ class VideoDataset(Dataset):
 
         clip = torch.stack(frames, dim=0)  # [T, C, H, W]
         if self.detector_name =="TallSwin":
-            clip = clip.permute(1, 0, 2, 3).contiguous()  # [C, T, H, W]
-            clip = clip.view(-1, clip.size(2), clip.size(3))  # [C*T, H, W]
+            clip = clip.view(-1, clip.size(2), clip.size(3))  # [T*C, H, W]: t0 RGB, t1 RGB, ...
         label = 0 if video_folder.startswith("Real") else 1
         return {
             'img': clip,

@@ -27,18 +27,27 @@ class TallSwin_Detector(nn.Module):
         backbone_name = config["backbone"]["name"]
         backbone_module = importlib.import_module(f".{backbone_name.lower()}", package="networks")
         backbone_class = getattr(backbone_module, f"{backbone_name}")
-        backbone = backbone_class(config["backbone"])
+        model_args = {k: v for k, v in config["backbone"].items() if k not in ("name", "clip_size")}
+        backbone = backbone_class(config["backbone"], **model_args)
         #Load pre-trained weights
         if config['pretrained']==False:
             return backbone
         else:
-            state_dict = torch.load(config['pretrained'])
-            for name, weights in state_dict.items():
-                if 'pointwise' in name:
-                    state_dict[name] = weights.unsqueeze(-1).unsqueeze(-1)
-            state_dict = {k:v for k, v in state_dict.items() if 'fc' not in k}
+            state_dict = torch.load(config['pretrained'], map_location='cpu')['model']
+            target = backbone.state_dict()
+            for key in list(state_dict):
+                if key.startswith('head.') or 'attn_mask' in key or 'relative_position_index' in key:
+                    del state_dict[key]
+                # The checkpoint was trained with window 7, resize its tables to the TALL window sizes
+                elif 'relative_position_bias_table' in key and state_dict[key].shape != target[key].shape:
+                    table = state_dict[key]
+                    old_size = int(table.shape[0] ** 0.5)
+                    new_size = int(target[key].shape[0] ** 0.5)
+                    table = table.permute(1, 0).view(1, -1, old_size, old_size)
+                    table = nn.functional.interpolate(table, size=new_size, mode='bilinear')
+                    state_dict[key] = table.view(-1, new_size * new_size).permute(1, 0)
             backbone.load_state_dict(state_dict, False)
-            
+
             return backbone
     
     def build_loss(self, config):

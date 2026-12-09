@@ -57,7 +57,11 @@ class FTCN_Detector(nn.Module):
 
     def forward(self, x):
         #x -> (bs,t,c,h,w)  #
-        sequence_output = self.backbone(x)
+        b, t = x.shape[:2]
+        sequence_output = self.backbone(x)  # (b*t, 196, c)
+        _, _, c = sequence_output.shape
+        sequence_output = sequence_output.view(b, t, 14, 14, c)
+        sequence_output = sequence_output.permute(0, 4, 1, 2, 3)  # (b, c, t, 14, 14)
         pred = self.head(sequence_output)
         # get the probability of the pred
         prob = torch.softmax(pred, dim=1)[:, 1]
