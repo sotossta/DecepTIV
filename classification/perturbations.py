@@ -125,14 +125,15 @@ def apply_color_saturation(frame, param):
     frame = ycbcr2bgr(ycbcr).astype(np.uint8)
     return frame
 
-# JPEG compression
+# JPEG compression (encode/decode with the JPEG codec, param = quality factor 0-100)
+# Expects an RGB frame, as produced by the dataloaders; OpenCV's codec assumes BGR channel order
 def jpeg_compression(frame, param):
-    h, w, _ = frame.shape
-    s_h = h // param
-    s_w = w // param
-    frame = cv2.resize(frame, (s_w, s_h))
-    frame = cv2.resize(frame, (w, h))
-    return frame
+    frame_bgr = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
+    success, encoded = cv2.imencode('.jpg', frame_bgr, [cv2.IMWRITE_JPEG_QUALITY, int(param)])
+    if not success:
+        raise RuntimeError(f"JPEG encoding failed with quality {param}")
+    frame_bgr = cv2.imdecode(encoded, cv2.IMREAD_COLOR)
+    return cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
 
 # Video h.264 compression
 def video_compression(vid_in, vid_out, param):

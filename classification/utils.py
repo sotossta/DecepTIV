@@ -292,7 +292,7 @@ def get_pert_parameter(type, level):
     param_dict['CC'] = [0.85, 0.725, 0.6, 0.475, 0.35]  # smaller, worse
     param_dict['CB'] = [30, 60, 90, 120, 150]  # larger, worse
     param_dict['CS'] = [0.4, 0.3, 0.2, 0.1, 0.0]  # smaller, worse
-    param_dict['JPEG'] = [2, 3, 4, 5, 6]  # larger, worse
+    param_dict['JPEG'] = [25, 18, 15, 10, 7]  # JPEG quality factor (ImageNet-C), smaller, worse
     param_dict['VC'] = [30, 32, 35, 38, 40]  # larger, worse
     param_dict['RV'] = [5, 10, 15, 20, 25]  # larger, worse
     param_dict['CR'] = [0.8,0.65,0.40,0.35,0.20]  # larger, worse

@@ -8,8 +8,8 @@ backbone:
   pretrained: ./pretrained/ViT-B-16.pt # path to a pre-trained model, if using one
 
 # mean and std for normalization
-mean: [0.5, 0.5, 0.5]
-std: [0.5, 0.5, 0.5]
+mean: [0.48145466, 0.4578275, 0.40821073]
+std: [0.26862954, 0.26130258, 0.27577711]
 
 train_batchsize: 16   # training batch size
 val_batchsize: 16   # validation batch size
