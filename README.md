@@ -163,17 +163,24 @@ classification/ckpts/
 
 ### Environment setup
 
-```bash
-cd classification
-python -m venv env
-source env/bin/activate
-pip install -r requirements.txt
-```
+The code requires **Python 3.11 or newer** (the DINOv3 backbone used by STALL does not run on older versions).
 
-The code requires Python 3.10 and a PyTorch build that matches your CUDA driver. To install PyTorch for CUDA 12.1:
-```bash
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121 --force-reinstall
-```
+1. Create and activate an environment:
+   ```bash
+   cd classification
+   python3.11 -m venv env
+   source env/bin/activate
+   ```
+2. Install a PyTorch build that matches your GPU driver **before** the other requirements. Plain `pip install torch` installs a build for the newest CUDA version, which older drivers cannot use (`torch.cuda.is_available()` then returns `False`). Check the highest CUDA version your driver supports with `nvidia-smi`, and pick the matching command from [pytorch.org](https://pytorch.org/get-started/locally/). For example, for CUDA 12.6:
+   ```bash
+   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+   ```
+3. Install the remaining requirements:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+Tested with Python 3.11.5 and PyTorch 2.14.1 (CUDA 12.6) on an NVIDIA L40.
 
 ### Available detectors
 
