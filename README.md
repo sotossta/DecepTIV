@@ -7,7 +7,7 @@ Official code of: *DecepTIV: A Large-Scale Benchmark for Robust Detection of T2V
 ## News
 
 - **[December 2026]** DecepTIV is accepted to *IEEE Transactions on Information Forensics and Security* (TIFS).
-- **[October 2026]** Two new detectors added to the benchmark: SAGA and STALL (both CVPR 2026).
+- **[October 2026]** Two new detectors added to the benchmark: SAGA and STALL.
 
 ## Table of Contents
 
